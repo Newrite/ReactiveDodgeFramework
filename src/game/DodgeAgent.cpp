@@ -334,7 +334,14 @@ namespace rdf::game
 		}
 
 		if (entered) {
-			if (awaitingEnter_) { ++confirmedStarts_; }
+			if (awaitingEnter_) {
+				++confirmedStarts_;
+				// The dodge replaced the attack before its attackStop. TDM would otherwise keep
+				// facing the crosshair during the dodge while RDF owns yaw.
+				if (engine::ClearCanceledMeleeAttack(actor)) {
+					DevLog("{:08X}: dodge cancelled a melee attack: attack state reset to None", formID_);
+				}
+			}
 			awaitingEnter_ = false;  // any Entered completes the start/chain handshake
 			DevLog("{:08X}: graph entered dodge (depth {}, graph var {})", formID_, depth, graph::GraphIsDodging(actor));
 		} else if (awaitingEnter_) {

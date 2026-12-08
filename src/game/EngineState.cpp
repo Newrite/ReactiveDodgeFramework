@@ -66,6 +66,20 @@ namespace rdf::game::engine
 		player->AsActorState()->actorState2.staggered = 0;
 	}
 
+	bool ClearCanceledMeleeAttack(RE::Actor* actor)
+	{
+		if (!actor || !actor->IsPlayerRef()) {
+			return false;
+		}
+		auto* state = actor->AsActorState();
+		const auto current = state->GetAttackState();
+		if (current < RE::ATTACK_STATE_ENUM::kDraw || current > RE::ATTACK_STATE_ENUM::kBash) {
+			return false;
+		}
+		state->actorState1.meleeAttackState = RE::ATTACK_STATE_ENUM::kNone;
+		return true;
+	}
+
 	bool LeftButtonCasts(RE::Actor* actor)
 	{
 		if (!actor) {

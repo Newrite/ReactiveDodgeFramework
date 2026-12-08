@@ -6,6 +6,7 @@ __pycache__/
 behavior/**/*.hkx
 behavior/fixtures/
 *.hkx
+vsxmake2026
 
 # archives made from the docs to hand out (not sources)
 docs/**/*.7z

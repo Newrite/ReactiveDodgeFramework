@@ -22,6 +22,8 @@ namespace rdf::game::engine
 	float LookTurnRate(RE::PlayerCharacter* player);
 	// What the engine's StaggeredStopHandler does (0x140721280: actorState2 bit 13 = staggered).
 	void EndStagger(RE::Actor* actor);
+	// Clears a melee attack on confirmed dodge entry for the player, as attackStop would. Returns true if cleared.
+	bool ClearCanceledMeleeAttack(RE::Actor* actor);
 	// The game's left button casts with this actor instead of attacking or blocking -- the engine's own condition, so a
 	// mod's block never gets overruled by it: a spell in the left hand (any magic item but an enchantment) AND no block
 	// wanted. AttackBlockHandler::ProcessButton (0x1407096B0) hands the press to that hand's magic caster on
